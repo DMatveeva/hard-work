@@ -57,7 +57,7 @@ void applyDecisionToTask(TaskEntity task) {
 В доменной модели есть иерархия классов, которые представляют собой смарт-контракты различных типов. 
 Они наследуются от абстрактного класса AbstractSmartContract. 
 
-Сервис вычитывает блоки из блокчейна, парсит их, и в случае если найден интересующий нас смарт-контракт, преобразует в объект нашей доменной модели, к потомку AbstractSmartContract конкретного типа. 
+Метод map(blockchain.SmartContract smartContract) преобразует объект из API сторонней библиотеки в объект нашей доменной модели, к потомку AbstractSmartContract конкретного типа. 
 
 Для каждого подтипа есть класс-обертка, которые тоже образуют иерархию, и наследуются от абстрактного класса AbstractSmartContractWrapper. При создании подтипа AbstractSmartContractWrapper выполняется валидация объекта blockchain.SmartContract smartContract, и каждый конкретный подтип содержит логику преобразования SmartContract в нужный подтип AbstractSmartContract, который получаем при вызове метода map.
 
